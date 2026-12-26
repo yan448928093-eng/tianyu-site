@@ -2,147 +2,389 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>天宇视频 · 下载</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>天宇视频 v1.1.6 · Windows 桌面播放器下载</title>
+<meta name="description" content="天宇视频是一款 Windows 桌面视频播放器，支持腾讯、爱奇艺、B 站、芒果 TV、优酷五大平台解析，内置磁力播放、选集管理与播放记忆。">
 <style>
-  *{box-sizing:border-box;margin:0;padding:0}
   :root{
-    --pink:#ff5c8a; --pink2:#ff8fb1; --violet:#7b6cff;
-    --bg:#0e1017; --card:rgba(255,255,255,.055); --line:rgba(255,255,255,.10);
-    --txt:#eef0f6; --dim:#9aa1b4;
+    --brand:#1f5eff;
+    --brand-dark:#1749cc;
+    --ink:#0f172a;
+    --ink-2:#334155;
+    --ink-3:#64748b;
+    --line:#e6e9ef;
+    --bg:#f6f7f9;
+    --card:#ffffff;
+    --radius:14px;
+    --max:1120px;
   }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
   body{
-    min-height:100vh;background:
-      radial-gradient(900px 520px at 12% -8%, rgba(255,92,138,.20), transparent 62%),
-      radial-gradient(760px 460px at 92% 8%, rgba(123,108,255,.20), transparent 60%),
-      radial-gradient(700px 480px at 50% 108%, rgba(255,143,177,.10), transparent 62%),
-      var(--bg);
-    color:var(--txt);font:15px/1.7 "Microsoft YaHei","PingFang SC",system-ui,-apple-system,sans-serif;
-    display:flex;align-items:center;justify-content:center;padding:40px 18px;
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB","Source Han Sans SC",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    font-size:15px;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
   }
-  .wrap{width:100%;max-width:860px}
-  .card{
-    background:var(--card);border:1px solid var(--line);border-radius:22px;
-    backdrop-filter:blur(18px) saturate(1.1);
-    box-shadow:0 26px 70px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.06);
-    overflow:hidden;
-  }
-  .top{display:flex;gap:18px;align-items:center;padding:30px 32px 22px}
-  .logo{
-    width:64px;height:64px;border-radius:18px;flex:0 0 auto;position:relative;
-    background:linear-gradient(150deg,var(--pink),var(--violet));
-    box-shadow:0 10px 26px rgba(255,92,138,.35);
-  }
-  .logo::before{
-    content:"";position:absolute;inset:14px 11px;border-radius:6px;
-    background:rgba(255,255,255,.92);
-  }
-  .logo::after{
-    content:"";position:absolute;left:29px;top:25px;width:0;height:0;
-    border-left:11px solid var(--violet);border-top:7px solid transparent;border-bottom:7px solid transparent;
-  }
-  h1{font-size:26px;letter-spacing:.5px;font-weight:700}
-  .sub{color:var(--dim);font-size:13.5px;margin-top:4px}
-  .pill{
-    display:inline-block;margin-left:10px;padding:1px 9px;border-radius:999px;font-size:12px;
-    background:rgba(255,92,138,.16);border:1px solid rgba(255,92,138,.42);color:#ffc2d3;vertical-align:2px;
-  }
-  .body{padding:6px 32px 30px}
-  .dl{
-    display:flex;align-items:center;gap:14px;flex-wrap:wrap;
-    padding:22px;border-radius:18px;
-    background:linear-gradient(120deg, rgba(255,92,138,.14), rgba(123,108,255,.14));
-    border:1px solid rgba(255,255,255,.10);
-  }
+  a{color:var(--brand);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
   .btn{
-    display:inline-flex;align-items:center;gap:9px;text-decoration:none;
-    padding:14px 30px;border-radius:14px;font-size:16.5px;font-weight:700;color:#fff;
-    background:linear-gradient(135deg,var(--pink),var(--violet));
-    box-shadow:0 12px 28px rgba(255,92,138,.30);
-    transition:transform .16s ease, box-shadow .16s ease;
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    height:48px;padding:0 26px;border-radius:10px;border:1px solid transparent;
+    font-size:15px;font-weight:600;cursor:pointer;text-decoration:none;
+    transition:background .15s ease,border-color .15s ease,box-shadow .15s ease;
+    white-space:nowrap;
   }
-  .btn:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(255,92,138,.42)}
-  .btn svg{width:19px;height:19px}
-  .meta{color:var(--dim);font-size:13px;line-height:1.9}
-  .meta b{color:var(--txt);font-weight:600}
-  h2{font-size:15px;margin:26px 0 10px;color:#fff;letter-spacing:.4px}
-  ul{list-style:none}
-  li{position:relative;padding-left:18px;color:#cfd4e2;font-size:14px;margin:6px 0}
-  li::before{
-    content:"";position:absolute;left:2px;top:9px;width:7px;height:7px;border-radius:50%;
-    background:linear-gradient(135deg,var(--pink),var(--violet));
+  .btn:hover{text-decoration:none}
+  .btn-primary{background:var(--brand);color:#fff;box-shadow:0 6px 16px rgba(31,94,255,.18)}
+  .btn-primary:hover{background:var(--brand-dark)}
+  .btn-ghost{background:#fff;color:var(--ink-2);border-color:var(--line)}
+  .btn-ghost:hover{border-color:#c9d2e3;color:var(--ink)}
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky;top:0;z-index:20;
+    background:rgba(255,255,255,.92);
+    backdrop-filter:saturate(180%) blur(8px);
+    border-bottom:1px solid var(--line);
   }
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
-  .cell{padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
-  .cell .k{font-size:12px;color:var(--dim)}
-  .cell .v{font-size:14px;margin-top:3px;color:#fff}
-  details{margin-top:22px;border-top:1px solid var(--line);padding-top:14px}
-  summary{cursor:pointer;color:var(--dim);font-size:13px;outline:none}
-  code{
-    display:block;margin-top:8px;padding:10px 12px;border-radius:10px;font-size:12px;
-    background:rgba(0,0,0,.32);border:1px solid var(--line);color:#b9c0d2;
-    word-break:break-all;font-family:Consolas,ui-monospace,monospace;
+  .nav{display:flex;align-items:center;height:64px;gap:28px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;color:var(--ink)}
+  .brand:hover{text-decoration:none}
+  .brand-mark{
+    width:32px;height:32px;border-radius:9px;background:var(--brand);
+    display:grid;place-items:center;flex:none;
   }
-  .foot{margin-top:24px;color:#6f7789;font-size:12px;text-align:center;line-height:1.9}
-  @media (max-width:640px){
-    .top{padding:24px 20px 16px}.body{padding:2px 20px 24px}
-    h1{font-size:22px}.grid{grid-template-columns:1fr}
+  .brand-mark svg{width:15px;height:15px;fill:#fff;margin-left:2px}
+  .nav-links{display:flex;gap:22px;margin-left:auto}
+  .nav-links a{color:var(--ink-3);font-size:14px}
+  .nav-links a:hover{color:var(--ink)}
+  .nav-cta{height:38px;padding:0 18px;font-size:14px}
+
+  /* ---------- hero ---------- */
+  .hero{padding:56px 0 40px}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:start}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-3);margin-bottom:16px}
+  .dot{width:6px;height:6px;border-radius:50%;background:#16a34a;flex:none}
+  h1{margin:0 0 14px;font-size:40px;line-height:1.25;letter-spacing:-.5px;font-weight:700}
+  .lede{margin:0 0 26px;color:var(--ink-2);font-size:16px;max-width:36em}
+  .hero-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .meta-line{margin-top:16px;font-size:13px;color:var(--ink-3)}
+  .meta-line span+span::before{content:"·";margin:0 8px;color:#cbd5e1}
+
+  .spec{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:6px 20px 14px}
+  .spec h3{margin:14px 0 6px;font-size:13px;font-weight:600;color:var(--ink-3);letter-spacing:.04em}
+  .spec dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 16px;font-size:13.5px}
+  .spec dt{color:var(--ink-3)}
+  .spec dd{margin:0;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+  .spec dd code{font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;font-size:12px;color:var(--ink-2);word-break:break-all}
+  .divider{grid-column:1/-1;height:1px;background:var(--line);margin:6px 0}
+
+  /* ---------- section ---------- */
+  section{padding:44px 0}
+  .sec-head{margin-bottom:24px}
+  .sec-head h2{margin:0 0 8px;font-size:24px;letter-spacing:-.2px}
+  .sec-head p{margin:0;color:var(--ink-3);font-size:14px}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+
+  /* features */
+  .features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .feature{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .feature .ico{
+    width:36px;height:36px;border-radius:10px;background:#eef2ff;color:var(--brand);
+    display:grid;place-items:center;margin-bottom:14px;
+  }
+  .feature .ico svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .feature h3{margin:0 0 6px;font-size:15px;font-weight:600}
+  .feature p{margin:0;font-size:13.5px;color:var(--ink-3)}
+
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;counter-reset:step}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .step::before{
+    counter-increment:step;content:counter(step);
+    display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;
+    background:#eef2ff;color:var(--brand);font-size:13px;font-weight:700;margin-bottom:12px;
+  }
+  .step h3{margin:0 0 6px;font-size:15px}
+  .step p{margin:0;font-size:13.5px;color:var(--ink-3)}
+
+  /* changelog */
+  .release{display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px}
+  .release-meta{font-size:13px;color:var(--ink-3)}
+  .release-meta strong{display:block;font-size:15px;color:var(--ink);margin-bottom:4px}
+  .release ul{margin:0;padding-left:20px;color:var(--ink-2);font-size:14px}
+  .release li{margin:6px 0}
+  .tag{
+    display:inline-block;font-size:12px;font-weight:600;color:var(--brand);
+    background:#eef2ff;border-radius:999px;padding:1px 9px;margin-left:6px;vertical-align:1px;
+  }
+
+  /* faq */
+  .faq{border-top:1px solid var(--line)}
+  details{border-bottom:1px solid var(--line);padding:16px 0}
+  summary{cursor:pointer;font-size:14.5px;font-weight:600;color:var(--ink);list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--ink-3);font-weight:400;font-size:18px;line-height:1}
+  details[open] summary::after{content:"–"}
+  details p{margin:10px 0 0;color:var(--ink-2);font-size:14px}
+
+  /* checksum */
+  .mono{font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;font-size:12.5px;word-break:break-all;color:var(--ink-2)}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{text-align:left;padding:12px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--ink-3);font-weight:600;font-size:13px}
+  tr:last-child td{border-bottom:none}
+
+  footer{border-top:1px solid var(--line);background:#fff;padding:28px 0 40px;margin-top:12px}
+  .foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:13px;color:var(--ink-3)}
+  .foot p{margin:4px 0}
+
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr}
+    .features,.steps{grid-template-columns:1fr 1fr}
+    h1{font-size:32px}
+    .release{grid-template-columns:1fr;gap:12px}
+    .nav-links{display:none}
+  }
+  @media (max-width:600px){
+    .features,.steps{grid-template-columns:1fr}
+    .wrap{padding:0 18px}
+    h1{font-size:27px}
+    .hero{padding:36px 0 24px}
+    .btn{width:100%}
+    .nav-cta{width:auto}
   }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="card">
-    <div class="top">
-      <div class="logo"></div>
-      <div>
-        <h1>天宇视频 <span class="pill">v1.1.6</span></h1>
-        <div class="sub">Windows 桌面播放器 · 五平台解析 · 磁力播放 · 选集与播放记忆</div>
-      </div>
-    </div>
 
-    <div class="body">
-      <div class="dl">
-        <a class="btn" href="upd/tianyu.exe" download>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 3v12"/><path d="M6.5 10.5 12 16l5.5-5.5"/><path d="M4 20h16"/>
-          </svg>
-          下载 Windows 版
-        </a>
-        <div class="meta">
-          <div><b>版本</b> 1.1.6 &nbsp;·&nbsp; <b>大小</b> 50.9 MB &nbsp;·&nbsp; <b>更新</b> 2026-12-26</div>
-          <div>系统要求：Windows 10 / 11（64 位），无需安装，双击运行</div>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <span class="brand-mark"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+      天宇视频
+    </a>
+    <nav class="nav-links">
+      <a href="#features">功能特性</a>
+      <a href="#usage">安装使用</a>
+      <a href="#changelog">更新日志</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+    <a class="btn btn-primary nav-cta" href="upd/tianyu.exe" download>下载 v1.1.6</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ 首屏 ============ -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow"><span class="dot"></span>当前版本已更新 · 2026-12-26 发布</div>
+        <h1>天宇视频<br>Windows 桌面视频播放器</h1>
+        <p class="lede">
+          支持腾讯视频、爱奇艺、哔哩哔哩、芒果 TV、优酷五大平台解析，内置磁力播放、选集管理与播放记忆。
+          单文件绿色版，下载即用，无需安装、无需注册。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="upd/tianyu.exe" download>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 12 5 5 5-5"/><path d="M4 21h16"/></svg>
+            下载 Windows 版
+          </a>
+          <a class="btn btn-ghost" href="#changelog">查看更新说明</a>
+        </div>
+        <div class="meta-line">
+          <span>版本 1.1.6</span><span>50.9 MB</span><span>Windows 10 / 11（64 位）</span><span>绿色免安装</span>
         </div>
       </div>
 
-      <div class="grid">
-        <div class="cell"><div class="k">播放内核</div><div class="v">内嵌播放器 · 分片加速</div></div>
-        <div class="cell"><div class="k">支持站点</div><div class="v">腾讯 / 爱奇艺 / B站 / 芒果 / 优酷</div></div>
-        <div class="cell"><div class="k">自动更新</div><div class="v">标题栏版本号旁「检查更新」</div></div>
-      </div>
-
-      <h2>本次更新（1.1.6 · 2026-12-26）</h2>
-      <ul>
-        <li>播放卡顿优化：分片并行预取，边下边播更顺</li>
-        <li>片尾跳集修复：设置里的片尾秒数优先生效，设「设片尾」自动清零</li>
-        <li>全屏状态下按空格可直接暂停 / 播放</li>
-        <li>控制条新增「停止」按钮，停止与选集位置对调</li>
-        <li>短片段（约 3 分钟的试看）自动换独立线路，换不到就剔除不播</li>
-        <li>选集抽屉、播放记忆、磁力自动换种等原有功能保持可用</li>
-      </ul>
-
-      <details>
-        <summary>文件校验（SHA-256）</summary>
-        <code>full  b7ba653a2fa41dbe3a04734bbb3a7f4d9fc46f7bed3c545fdefed25160c081a5</code>
-        <code>app   e6646e07e3a98e9c2505f5da72be66eb3d2ab0d151296457721fd9a53d3b9251</code>
-      </details>
-
-      <div class="foot">
-        下载如被浏览器拦截，请选择「保留」后运行。<br>
-        仅用于个人学习与自用，请勿用于商业传播。
-      </div>
+      <aside class="spec">
+        <h3>版本信息</h3>
+        <dl>
+          <dt>当前版本</dt><dd>1.1.6</dd>
+          <dt>发布日期</dt><dd>2026-12-26</dd>
+          <dt>安装包大小</dt><dd>53,394,793 字节</dd>
+          <dt>运行环境</dt><dd>Windows 10 / 11 64 位</dd>
+          <dt>安装方式</dt><dd>免安装，双击运行</dd>
+          <div class="divider"></div>
+          <dt>主程序 SHA-256</dt><dd><code>b7ba653a2fa41dbe3a04734bbb3a7f4d9fc46f7bed3c545fdefed25160c081a5</code></dd>
+        </dl>
+      </aside>
     </div>
   </div>
-</div>
+
+  <!-- ============ 功能特性 ============ -->
+  <section id="features">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>功能特性</h2>
+        <p>围绕“打开就能看”设计，把解析、播放、追剧串在同一条流程里。</p>
+      </div>
+      <div class="features">
+        <div class="feature">
+          <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8"/></svg></div>
+          <h3>五站解析</h3>
+          <p>腾讯、爱奇艺、B 站、芒果 TV、优酷，粘贴链接即解析，播放画面在应用内完成。</p>
+        </div>
+        <div class="feature">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 6h16"/><path d="M4 12h10"/><path d="M4 18h7"/><circle cx="18" cy="16" r="3"/></svg></div>
+          <h3>选集与篇章分段</h3>
+          <p>自动抓取整部剧集，剔除预告与重复集，长剧按篇章分段，支持集号直达。</p>
+        </div>
+        <div class="feature">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M5 8.5 12 3l7 5.5"/></svg></div>
+          <h3>磁力播放与自动换种</h3>
+          <p>输入番号或番名即可搜索磁力资源，种子速度过慢时自动切换到连接数更多的候选。</p>
+        </div>
+        <div class="feature">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 17V7"/><path d="M9 20V4"/><path d="M14 17V7"/><path d="M19 20V4"/></svg></div>
+          <h3>自适应清晰度</h3>
+          <p>默认最高画质，网络卡顿自动降档，恢复流畅后回到高码率，无需手动切换。</p>
+        </div>
+        <div class="feature">
+          <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <h3>播放记忆</h3>
+          <p>退出后再次打开，从上次的位置继续；播放记录支持逐条删除与双面板同步。</p>
+        </div>
+        <div class="feature">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg></div>
+          <h3>内置更新</h3>
+          <p>标题栏版本号旁的「检查更新」可直接比对版本，支持增量更新，无需重下完整安装包。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 安装使用 ============ -->
+  <section id="usage">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>安装与使用</h2>
+        <p>下载的是免安装的单个可执行文件，不写入系统目录。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>下载程序</h3>
+          <p>点击「下载 Windows 版」，得到 tianyu.exe。如被浏览器拦截，请在下载提示中选择“保留”。</p>
+        </div>
+        <div class="step">
+          <h3>双击运行</h3>
+          <p>首次运行如遇系统安全提示，选择“更多信息 → 仍要运行”。程序不会修改系统设置。</p>
+        </div>
+        <div class="step">
+          <h3>粘贴链接开始播放</h3>
+          <p>把视频页地址粘贴到输入框，点解析即可；追剧时从右侧选集抽屉切换集数。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 更新日志 ============ -->
+  <section id="changelog">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>更新日志</h2>
+        <p>每个版本的改动都会记录在这里。</p>
+      </div>
+      <div class="panel">
+        <div class="release">
+          <div class="release-meta">
+            <strong>v1.1.6<span class="tag">最新</span></strong>
+            2026-12-26
+          </div>
+          <ul>
+            <li>播放卡顿优化：分片并行预取，边下边播更顺畅。</li>
+            <li>片尾跳集修复：设置中的片尾秒数优先生效，手动「设片尾」后自动清零。</li>
+            <li>全屏状态下按空格键可直接暂停 / 播放。</li>
+            <li>控制条新增「停止」按钮，停止与选集按钮位置对调。</li>
+            <li>短片段识别：约 3 分钟的试看片段自动切换独立线路，换不到即剔除不播。</li>
+            <li>选集抽屉、播放记忆、磁力自动换种等既有功能保持可用。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 常见问题 ============ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>常见问题</h2>
+        <p>下载与使用过程中最常见的情况。</p>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>浏览器提示“不常下载，可能有害”，怎么办？</summary>
+          <p>这是浏览器对未签名可执行文件的通用提示。在下载面板中对该文件选择「保留」，或在提示框中点击「仍要下载」即可。文件校验值见下方表格，可自行核对是否完整。</p>
+        </details>
+        <details>
+          <summary>杀毒软件报毒 / 拦截运行？</summary>
+          <p>程序未做数字签名，部分安全软件会对“解析下载类工具”给出启发式告警。如不放心，可先把文件加入信任列表再运行，或用校验值确认文件未被篡改。</p>
+        </details>
+        <details>
+          <summary>点「检查更新」提示失败？</summary>
+          <p>更新需要访问更新服务器。若网络受限或服务器临时不可用，可直接在本页下载最新完整安装包覆盖旧文件，播放记录与设置不会丢失。</p>
+        </details>
+        <details>
+          <summary>某些平台解析失败或只有几分钟的片段？</summary>
+          <p>平台方会调整接口，导致个别线路暂时不可用。程序会自动尝试备用线路；若拿到的是约 3 分钟的试看片段，会改用独立线路重新解析，仍失败则不再播放该片段。</p>
+        </details>
+        <details>
+          <summary>更换电脑后如何保留追剧记录？</summary>
+          <p>播放记录保存在程序目录下的配置文件中。把整个程序文件夹一起拷贝到新电脑即可延续记录。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 文件校验 ============ -->
+  <section id="verify">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>文件校验</h2>
+        <p>下载后可用 SHA-256 核对文件完整性，Windows 下执行 certutil -hashfile tianyu.exe SHA256。</p>
+      </div>
+      <div class="panel" style="padding:8px 22px">
+        <table>
+          <thead>
+            <tr><th style="width:150px">文件</th><th style="width:120px">大小</th><th>SHA-256</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>tianyu.exe</td>
+              <td>53,394,793 B</td>
+              <td class="mono">b7ba653a2fa41dbe3a04734bbb3a7f4d9fc46f7bed3c545fdefed25160c081a5</td>
+            </tr>
+            <tr>
+              <td>app.bin（增量更新）</td>
+              <td>412,265 B</td>
+              <td class="mono">e6646e07e3a98e9c2505f5da72be66eb3d2ab0d151296457721fd9a53d3b9251</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <p><strong style="color:var(--ink)">天宇视频</strong> · 版本 1.1.6 · 2026-12-26</p>
+      <p>本软件仅供个人学习与研究使用，请勿用于商业传播。视频内容版权归各平台及权利人所有。</p>
+    </div>
+    <div>
+      <p>当前版本：1.1.6</p>
+      <p><a href="upd/version.json">更新清单（version.json）</a></p>
+    </div>
+  </div>
+</footer>
+
 </body>
 </html>
