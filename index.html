@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>天宇视频 · 下载</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --pink:#ff5c8a; --pink2:#ff8fb1; --violet:#7b6cff;
+    --bg:#0e1017; --card:rgba(255,255,255,.055); --line:rgba(255,255,255,.10);
+    --txt:#eef0f6; --dim:#9aa1b4;
+  }
+  body{
+    min-height:100vh;background:
+      radial-gradient(900px 520px at 12% -8%, rgba(255,92,138,.20), transparent 62%),
+      radial-gradient(760px 460px at 92% 8%, rgba(123,108,255,.20), transparent 60%),
+      radial-gradient(700px 480px at 50% 108%, rgba(255,143,177,.10), transparent 62%),
+      var(--bg);
+    color:var(--txt);font:15px/1.7 "Microsoft YaHei","PingFang SC",system-ui,-apple-system,sans-serif;
+    display:flex;align-items:center;justify-content:center;padding:40px 18px;
+  }
+  .wrap{width:100%;max-width:860px}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:22px;
+    backdrop-filter:blur(18px) saturate(1.1);
+    box-shadow:0 26px 70px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.06);
+    overflow:hidden;
+  }
+  .top{display:flex;gap:18px;align-items:center;padding:30px 32px 22px}
+  .logo{
+    width:64px;height:64px;border-radius:18px;flex:0 0 auto;position:relative;
+    background:linear-gradient(150deg,var(--pink),var(--violet));
+    box-shadow:0 10px 26px rgba(255,92,138,.35);
+  }
+  .logo::before{
+    content:"";position:absolute;inset:14px 11px;border-radius:6px;
+    background:rgba(255,255,255,.92);
+  }
+  .logo::after{
+    content:"";position:absolute;left:29px;top:25px;width:0;height:0;
+    border-left:11px solid var(--violet);border-top:7px solid transparent;border-bottom:7px solid transparent;
+  }
+  h1{font-size:26px;letter-spacing:.5px;font-weight:700}
+  .sub{color:var(--dim);font-size:13.5px;margin-top:4px}
+  .pill{
+    display:inline-block;margin-left:10px;padding:1px 9px;border-radius:999px;font-size:12px;
+    background:rgba(255,92,138,.16);border:1px solid rgba(255,92,138,.42);color:#ffc2d3;vertical-align:2px;
+  }
+  .body{padding:6px 32px 30px}
+  .dl{
+    display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+    padding:22px;border-radius:18px;
+    background:linear-gradient(120deg, rgba(255,92,138,.14), rgba(123,108,255,.14));
+    border:1px solid rgba(255,255,255,.10);
+  }
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;text-decoration:none;
+    padding:14px 30px;border-radius:14px;font-size:16.5px;font-weight:700;color:#fff;
+    background:linear-gradient(135deg,var(--pink),var(--violet));
+    box-shadow:0 12px 28px rgba(255,92,138,.30);
+    transition:transform .16s ease, box-shadow .16s ease;
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(255,92,138,.42)}
+  .btn svg{width:19px;height:19px}
+  .meta{color:var(--dim);font-size:13px;line-height:1.9}
+  .meta b{color:var(--txt);font-weight:600}
+  h2{font-size:15px;margin:26px 0 10px;color:#fff;letter-spacing:.4px}
+  ul{list-style:none}
+  li{position:relative;padding-left:18px;color:#cfd4e2;font-size:14px;margin:6px 0}
+  li::before{
+    content:"";position:absolute;left:2px;top:9px;width:7px;height:7px;border-radius:50%;
+    background:linear-gradient(135deg,var(--pink),var(--violet));
+  }
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+  .cell{padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+  .cell .k{font-size:12px;color:var(--dim)}
+  .cell .v{font-size:14px;margin-top:3px;color:#fff}
+  details{margin-top:22px;border-top:1px solid var(--line);padding-top:14px}
+  summary{cursor:pointer;color:var(--dim);font-size:13px;outline:none}
+  code{
+    display:block;margin-top:8px;padding:10px 12px;border-radius:10px;font-size:12px;
+    background:rgba(0,0,0,.32);border:1px solid var(--line);color:#b9c0d2;
+    word-break:break-all;font-family:Consolas,ui-monospace,monospace;
+  }
+  .foot{margin-top:24px;color:#6f7789;font-size:12px;text-align:center;line-height:1.9}
+  @media (max-width:640px){
+    .top{padding:24px 20px 16px}.body{padding:2px 20px 24px}
+    h1{font-size:22px}.grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <div class="top">
+      <div class="logo"></div>
+      <div>
+        <h1>天宇视频 <span class="pill">v1.1.6</span></h1>
+        <div class="sub">Windows 桌面播放器 · 五平台解析 · 磁力播放 · 选集与播放记忆</div>
+      </div>
+    </div>
+
+    <div class="body">
+      <div class="dl">
+        <a class="btn" href="upd/tianyu.exe" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v12"/><path d="M6.5 10.5 12 16l5.5-5.5"/><path d="M4 20h16"/>
+          </svg>
+          下载 Windows 版
+        </a>
+        <div class="meta">
+          <div><b>版本</b> 1.1.6 &nbsp;·&nbsp; <b>大小</b> 50.9 MB &nbsp;·&nbsp; <b>更新</b> 2026-12-26</div>
+          <div>系统要求：Windows 10 / 11（64 位），无需安装，双击运行</div>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="cell"><div class="k">播放内核</div><div class="v">内嵌播放器 · 分片加速</div></div>
+        <div class="cell"><div class="k">支持站点</div><div class="v">腾讯 / 爱奇艺 / B站 / 芒果 / 优酷</div></div>
+        <div class="cell"><div class="k">自动更新</div><div class="v">标题栏版本号旁「检查更新」</div></div>
+      </div>
+
+      <h2>本次更新（1.1.6 · 2026-12-26）</h2>
+      <ul>
+        <li>播放卡顿优化：分片并行预取，边下边播更顺</li>
+        <li>片尾跳集修复：设置里的片尾秒数优先生效，设「设片尾」自动清零</li>
+        <li>全屏状态下按空格可直接暂停 / 播放</li>
+        <li>控制条新增「停止」按钮，停止与选集位置对调</li>
+        <li>短片段（约 3 分钟的试看）自动换独立线路，换不到就剔除不播</li>
+        <li>选集抽屉、播放记忆、磁力自动换种等原有功能保持可用</li>
+      </ul>
+
+      <details>
+        <summary>文件校验（SHA-256）</summary>
+        <code>full  b7ba653a2fa41dbe3a04734bbb3a7f4d9fc46f7bed3c545fdefed25160c081a5</code>
+        <code>app   e6646e07e3a98e9c2505f5da72be66eb3d2ab0d151296457721fd9a53d3b9251</code>
+      </details>
+
+      <div class="foot">
+        下载如被浏览器拦截，请选择「保留」后运行。<br>
+        仅用于个人学习与自用，请勿用于商业传播。
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
