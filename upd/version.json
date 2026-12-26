@@ -1,10 +1,10 @@
 {
-  "ver": "1.1.7",
-  "note": "1.1.7（2026-12-26）：修复 B 站番剧解析失败（播放地址含中文导致探测报错中断）；备线探测超时不再中断整个解析；检查更新指向新更新源",
-  "url": "",
-  "sha256": "49e98200d6e39346c214cbcb9d061b105923f4799cd7522844c1176074d05ff2",
-  "size": 53395523,
+  "ver": "1.1.14",
+  "note": "1.1.14：2026-12-27",
+  "url": "https://github.com/yan448928093-eng/tianyu-site/releases/download/v1.1.14/tianyu.exe",
+  "sha256": "0272d57b6421df8f08da4d8dbe5ab8ace16385f253e350e67a294a24ef064ac4",
+  "size": 53407490,
   "app_url": "app.bin",
-  "app_sha256": "9dd2639388e3dc7e7778f4501bc994bd60b260571fe3feacc3d5d22bc222aa38",
-  "app_size": 413687
+  "app_sha256": "2b3a35b61e35fe8b8e93fbcb39751a41a96603d6bce3b7ee9b5bcece1584ea40",
+  "app_size": 440695
 }
