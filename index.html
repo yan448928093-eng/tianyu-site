@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>天宇视频 v1.1.6 · Windows 桌面播放器下载</title>
+<title>天宇视频 v1.1.7 · Windows 桌面播放器下载</title>
 <meta name="description" content="天宇视频是一款 Windows 桌面视频播放器，支持腾讯、爱奇艺、B 站、芒果 TV、优酷五大平台解析，内置磁力播放、选集管理与播放记忆。">
 <style>
   :root{
@@ -175,7 +175,7 @@
       <a href="#changelog">更新日志</a>
       <a href="#faq">常见问题</a>
     </nav>
-    <a class="btn btn-primary nav-cta" href="upd/tianyu.exe" download>下载 v1.1.6</a>
+    <a class="btn btn-primary nav-cta" href="upd/tianyu.exe" download>下载 v1.1.7</a>
   </div>
 </header>
 
@@ -199,20 +199,20 @@
           <a class="btn btn-ghost" href="#changelog">查看更新说明</a>
         </div>
         <div class="meta-line">
-          <span>版本 1.1.6</span><span>50.9 MB</span><span>Windows 10 / 11（64 位）</span><span>绿色免安装</span>
+          <span>版本 1.1.7</span><span>50.9 MB</span><span>Windows 10 / 11（64 位）</span><span>绿色免安装</span>
         </div>
       </div>
 
       <aside class="spec">
         <h3>版本信息</h3>
         <dl>
-          <dt>当前版本</dt><dd>1.1.6</dd>
+          <dt>当前版本</dt><dd>1.1.7</dd>
           <dt>发布日期</dt><dd>2026-12-26</dd>
-          <dt>安装包大小</dt><dd>53,394,819 字节</dd>
+          <dt>安装包大小</dt><dd>53,395,523 字节</dd>
           <dt>运行环境</dt><dd>Windows 10 / 11 64 位</dd>
           <dt>安装方式</dt><dd>免安装，双击运行</dd>
           <div class="divider"></div>
-          <dt>主程序 SHA-256</dt><dd><code>66762316748936fafe5e85163a44c79eb5b2a7e0dad262f1e300f8fdd7430446</code></dd>
+          <dt>主程序 SHA-256</dt><dd><code>49e98200d6e39346c214cbcb9d061b105923f4799cd7522844c1176074d05ff2</code></dd>
         </dl>
       </aside>
     </div>
@@ -294,7 +294,18 @@
       <div class="panel">
         <div class="release">
           <div class="release-meta">
-            <strong>v1.1.6<span class="tag">最新</span></strong>
+            <strong>v1.1.7<span class="tag">最新</span></strong>
+            2026-12-26
+          </div>
+          <ul>
+            <li>修复 B 站番剧「解析失败」：线路返回的播放地址里带中文时，探测请求会直接报错并中断整个解析，现在会自动转义后再请求。</li>
+            <li>修复解析被超时打断：备用线路探测超时只判定该备线不可用，不再把主线路一起带崩。</li>
+            <li>更新服务迁移：检查更新指向新的更新源，旧的临时地址已停用。</li>
+          </ul>
+        </div>
+        <div class="release" style="margin-top:24px;padding-top:24px;border-top:1px solid var(--line)">
+          <div class="release-meta">
+            <strong>v1.1.6</strong>
             2026-12-26
           </div>
           <ul>
@@ -303,7 +314,6 @@
             <li>全屏状态下按空格键可直接暂停 / 播放。</li>
             <li>控制条新增「停止」按钮，停止与选集按钮位置对调。</li>
             <li>短片段识别：约 3 分钟的试看片段自动切换独立线路，换不到即剔除不播。</li>
-            <li>选集抽屉、播放记忆、磁力自动换种等既有功能保持可用。</li>
           </ul>
         </div>
       </div>
@@ -357,13 +367,13 @@
           <tbody>
             <tr>
               <td>tianyu.exe</td>
-              <td>53,394,819 B</td>
-              <td class="mono">66762316748936fafe5e85163a44c79eb5b2a7e0dad262f1e300f8fdd7430446</td>
+              <td>53,395,523 B</td>
+              <td class="mono">49e98200d6e39346c214cbcb9d061b105923f4799cd7522844c1176074d05ff2</td>
             </tr>
             <tr>
               <td>app.bin（增量更新）</td>
-              <td>412,289 B</td>
-              <td class="mono">8f7f0a18ac4e4e05a6e621900876498074e5b424dadcdd4306183d49aec1d49d</td>
+              <td>413,687 B</td>
+              <td class="mono">9dd2639388e3dc7e7778f4501bc994bd60b260571fe3feacc3d5d22bc222aa38</td>
             </tr>
           </tbody>
         </table>
@@ -376,11 +386,11 @@
 <footer>
   <div class="wrap foot">
     <div>
-      <p><strong style="color:var(--ink)">天宇视频</strong> · 版本 1.1.6 · 2026-12-26</p>
+      <p><strong style="color:var(--ink)">天宇视频</strong> · 版本 1.1.7 · 2026-12-26</p>
       <p>本软件仅供个人学习与研究使用，请勿用于商业传播。视频内容版权归各平台及权利人所有。</p>
     </div>
     <div>
-      <p>当前版本：1.1.6</p>
+      <p>当前版本：1.1.7</p>
       <p><a href="upd/version.json">更新清单（version.json）</a></p>
     </div>
   </div>
