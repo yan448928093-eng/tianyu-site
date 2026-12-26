@@ -1,10 +1,10 @@
 {
-  "ver": "1.1.16",
-  "note": "1.1.16：2026-12-27",
+  "ver": "1.1.18",
+  "note": "1.1.18：爱奇艺选集改成直接读专辑号拉整季，修好只显示 1 集的问题",
   "url": "https://github.com/yan448928093-eng/tianyu-site/releases/download/v1.1.16/tianyu.exe",
-  "sha256": "c3ef9931f6736fe0f26935854fa85cebf1587cfbea870532f04fbf108c6732e6",
-  "size": 53407701,
+  "sha256": "695ccec733a6f5cfaaaca0ba8ad3716d7759c7524ec9ce82c4a14d87efe345d2",
+  "size": 53412709,
   "app_url": "app.bin",
-  "app_sha256": "3da3d36a9519651a40905ab2709e38ec2dbc0a808fcbac00bac4c960a6e048f3",
-  "app_size": 441583
+  "app_sha256": "86bed3a89687017f16751f3a43bbbd836bb94b065a5f1143c9264fc66682b9d0",
+  "app_size": 453346
 }
