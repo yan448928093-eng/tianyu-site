@@ -1,10 +1,10 @@
 {
-  "ver": "1.1.20",
-  "note": "1.1.20：资源站改成多源择优，按实测速度挑同集最快的片源，修好播几分钟就「重试中」卡停",
+  "ver": "1.1.21",
+  "note": "1.1.21：播放器加「✉ 反馈」按钮，播不出来或卡住时一键把当前画面和出错日志发给作者",
   "url": "https://github.com/yan448928093-eng/tianyu-site/releases/download/v1.1.16/tianyu.exe",
-  "sha256": "52acbdb9de8d6d9c17938bf339ab3246b2d4b7a448224ed0009984250b285c42",
-  "size": 53420071,
+  "sha256": "9311c35f3a97196f22740711d35e86f59d832ece8161350ca5d89af5474c0dab",
+  "size": 53423881,
   "app_url": "app.bin",
-  "app_sha256": "2cdcf8584731012d8ac44b6513cee4960007eac30db40a73442ed6f4f8ffd854",
-  "app_size": 468006
+  "app_sha256": "a560ffc879907afcb97b4bfccc4e98f1cdd6328c51b428074383882546f0fec0",
+  "app_size": 477099
 }
