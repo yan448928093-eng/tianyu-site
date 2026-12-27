@@ -1,10 +1,10 @@
 {
-  "ver": "1.1.25",
-  "note": "1.1.25：把「建议 / BUG / 卡顿 / ✉ 反馈」并成一个胶囊按钮，不再占一排；点任意一段都会弹反馈框并按该类型发送",
+  "ver": "1.1.26",
+  "note": "1.1.26：修反馈里那张「1:08 片段」——资源站不再拿名字像的短剧（永生齐天）顶替正片，采集站超时/被掐连接会重试一次",
   "url": "https://github.com/yan448928093-eng/tianyu-site/releases/download/v1.1.16/tianyu.exe",
-  "sha256": "25c3fb0a0629c30bbbbe406f9e313ee5450a2b87ec932ba9532ab39d414c08aa",
-  "size": 53427101,
+  "sha256": "c1764dcee2c4717205b35f00a322ef2f1b11493797d0ecbb0daadea9049c3c47",
+  "size": 53428034,
   "app_url": "app.bin",
-  "app_sha256": "87a53f6c97eb27e459ffb182ce166ddb5898fd806d7dce15ac6d4f129e480824",
-  "app_size": 487775
+  "app_sha256": "cbe148842502b48465b7a1d4fe1ce46d3eddac28a7459a7d9a6936ee98d5e571",
+  "app_size": 489388
 }
