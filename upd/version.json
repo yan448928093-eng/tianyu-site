@@ -1,10 +1,10 @@
 {
-  "ver": "1.1.22",
-  "note": "1.1.22：标题栏加「✉ 反馈」按钮（播放器控制条里也有），播不出来或卡住时一键把画面和出错日志发给作者",
+  "ver": "1.1.23",
+  "note": "1.1.23：点「✉ 反馈」先弹出反馈框——自动截的画面能预览，你写一句哪里不对（可不写），点发送才发出去",
   "url": "https://github.com/yan448928093-eng/tianyu-site/releases/download/v1.1.16/tianyu.exe",
-  "sha256": "ccd4917786888a57a41e7c108c5d7d3075b869f6d4705883fbc438817646983d",
-  "size": 53424464,
+  "sha256": "0a3bc65fa0516d95b49c446d2089b62eea47d4b6d151f68616a9dd7b43dbe0d1",
+  "size": 53426193,
   "app_url": "app.bin",
-  "app_sha256": "7d03994c1574b8eadc8d2e0ccc72c70811e5c88a41dd260e633f93f99f849dfc",
-  "app_size": 479277
+  "app_sha256": "3086dcb69f504f80c14b81f60f2552ce8f264a1525fc99be441c63b22f99bbdc",
+  "app_size": 484676
 }
