@@ -1,0 +1,9 @@
+{
+  "name": "tianyu-site",
+  "private": true,
+  "version": "1.0.0",
+  "description": "天宇视频官网 + 反馈收集函数",
+  "dependencies": {
+    "@netlify/blobs": "latest"
+  }
+}
