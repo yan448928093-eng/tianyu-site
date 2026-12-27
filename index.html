@@ -25,7 +25,7 @@
     --bg:#f6f8fd;
     --card:#ffffff;
     --radius:18px;
-    --max:1140px;
+    --max:1260px;
     --mono:ui-monospace,SFMono-Regular,"SF Mono",Consolas,"Liberation Mono",Menlo,monospace;
     --shadow-1:0 2px 8px rgba(15,30,70,.05);
     --shadow-2:0 18px 40px -28px rgba(11,25,60,.55);
@@ -108,7 +108,7 @@
     -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.65),transparent 62%);
     mask-image:linear-gradient(180deg,rgba(0,0,0,.65),transparent 62%);
   }
-  .hero-grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:52px;align-items:center}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:44px;align-items:center}
   .badge{
     display:inline-flex;align-items:center;gap:9px;height:31px;padding:0 14px 0 11px;
     border-radius:999px;background:rgba(255,255,255,.9);border:1px solid #e2eaf8;
@@ -116,7 +116,7 @@
     margin-bottom:18px;backdrop-filter:blur(6px);
   }
   .dot{width:6px;height:6px;border-radius:50%;background:#16a34a;box-shadow:0 0 0 3px rgba(22,163,74,.16);flex:none}
-  h1{margin:0 0 16px;font-size:clamp(33px,4.3vw,53px);line-height:1.14;letter-spacing:-1.6px;font-weight:750}
+  h1{margin:0 0 16px;font-size:clamp(33px,4.05vw,49px);line-height:1.14;letter-spacing:-1.6px;font-weight:750}
   h1 em{
     font-style:normal;
     background:linear-gradient(96deg,#1f5eff 4%,#4b86ff 42%,#7c5cff 82%);
@@ -166,12 +166,29 @@
   .mock-input i{font-style:normal;font-size:11.5px;font-weight:600;color:#fff;background:linear-gradient(135deg,#2f6dff,#7c5cff);border-radius:9px;padding:7px 14px;box-shadow:0 8px 16px -8px rgba(47,109,255,.9)}
   .mock-main{display:grid;grid-template-columns:minmax(0,1fr) 100px}
   .mock-player{
-    position:relative;aspect-ratio:16/9.6;display:grid;place-items:center;
+    position:relative;aspect-ratio:16/9.4;display:block;overflow:hidden;
     background:
-      radial-gradient(120% 90% at 22% 6%,rgba(64,150,255,.40),transparent 58%),
-      radial-gradient(90% 80% at 88% 96%,rgba(124,92,255,.34),transparent 62%),
+      linear-gradient(180deg,rgba(6,14,28,.26) 0%,rgba(6,14,28,.10) 34%,rgba(6,14,28,.72) 100%),
+      url(assets/hero-frame.jpg) center/cover no-repeat,
       linear-gradient(150deg,#0d1a33 0%,#1a2f55 52%,#101f3a 100%);
   }
+  .mp-badge{position:absolute;left:13px;top:13px;display:inline-flex;align-items:center;gap:6px;
+    font-size:10.5px;font-weight:600;color:#fff;padding:4px 9px;border-radius:999px;
+    background:rgba(6,14,28,.52);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(6px)}
+  .mp-badge i{width:6px;height:6px;border-radius:50%;background:#ff5a52;box-shadow:0 0 7px rgba(255,90,82,.9);animation:mpBlink 1.6s ease-in-out infinite}
+  @keyframes mpBlink{0%,100%{opacity:1}50%{opacity:.35}}
+  .mp-q{position:absolute;right:13px;top:13px;font-size:10px;font-weight:600;color:#fff;letter-spacing:.04em;
+    padding:4px 8px;border-radius:6px;background:rgba(6,14,28,.5);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(6px)}
+  .mp-name{position:absolute;left:15px;bottom:44px;font-size:12px;font-weight:600;color:#fff;
+    text-shadow:0 2px 10px rgba(0,0,0,.65);letter-spacing:.01em}
+  .mp-ctl{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;
+    padding:26px 14px 11px;background:linear-gradient(0deg,rgba(4,10,22,.88),rgba(4,10,22,0))}
+  .mp-btn{display:grid;place-items:center;width:22px;height:22px;flex:none;border-radius:6px;background:rgba(255,255,255,.12)}
+  .mp-btn svg{width:12px;height:12px;fill:#fff;stroke:none}
+  .mp-time{font-size:10.5px;color:rgba(255,255,255,.9);font-variant-numeric:tabular-nums;flex:none}
+  .mp-bar{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.24);position:relative;overflow:hidden}
+  .mp-bar i{position:absolute;left:0;top:0;bottom:0;width:31%;border-radius:3px;background:linear-gradient(90deg,#7fb2ff,#fff)}
+  .mp-bar i::after{content:"";position:absolute;right:0;top:-2px;width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 8px rgba(255,255,255,.8)}
   .play{
     width:58px;height:58px;border-radius:50%;display:grid;place-items:center;
     background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.38);
@@ -444,9 +461,16 @@
               <div class="mock-input"><span>粘贴视频链接…</span><i>解析</i></div>
               <div class="mock-main">
                 <div class="mock-player">
-                  <span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
-                  <span class="mock-caption">正在播放 · 第 12 集 · 超清</span>
-                  <span class="mock-progress"><i></i></span>
+                  <span class="mp-badge"><i></i>播放中 · 第 12 集</span>
+                  <span class="mp-q">1080P</span>
+                  <span class="mp-name">云岭晨光 · 第 12 集</span>
+                  <div class="mp-ctl">
+                    <span class="mp-btn"><svg viewBox="0 0 24 24"><rect x="7" y="5" width="3.6" height="14" rx="1.2"/><rect x="13.4" y="5" width="3.6" height="14" rx="1.2"/></svg></span>
+                    <span class="mp-time">13:42 / 45:20</span>
+                    <span class="mp-bar"><i></i></span>
+                    <span class="mp-btn"><svg viewBox="0 0 24 24"><path d="M4 9h3.5L12 5v14L7.5 15H4z"/><path d="M15.5 8.6a4.6 4.6 0 0 1 0 6.8" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+                    <span class="mp-btn"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/></svg></span>
+                  </div>
                 </div>
                 <div class="mock-side">
                   <b>选集</b>
