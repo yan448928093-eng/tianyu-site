@@ -198,10 +198,29 @@
   .ply-txt{font-size:11px;white-space:nowrap;text-shadow:0 1px 3px rgba(0,0,0,.7)}
   .ply-q{display:inline-flex;flex-direction:column;align-items:center;line-height:1.15;font-weight:600;font-size:11px;text-shadow:0 1px 3px rgba(0,0,0,.7);white-space:nowrap}
   .ply-q em{font-style:normal;font-weight:400;font-size:8.5px;color:rgba(255,255,255,.68);letter-spacing:0}
-  /* 播放页：播放列表侧栏（使用真实列表截图） */
-  .ply-side{min-width:0;border-radius:14px;overflow:hidden;align-self:stretch;
-    background:#1c1208 url(assets/ply-list.jpg) center top/cover no-repeat;
-    border:1px solid rgba(255,255,255,.09)}
+  /* 播放页：播放列表侧栏 */
+  .ply-side{display:flex;flex-direction:column;min-width:0;padding:11px 10px 10px;border-radius:14px;
+    background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07)}
+  .ply-side-h{display:flex;align-items:center;justify-content:space-between;padding:0 2px 9px}
+  .ply-side-h b{font-size:12.5px;font-weight:650;color:#fff;letter-spacing:.01em}
+  .ply-side-ic{display:flex;gap:8px;color:rgba(255,255,255,.6);flex:none}
+  .ply-side-ic svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .ply-tabs{display:flex;gap:18px;font-size:11px;color:rgba(255,255,255,.5);padding:0 2px 8px;border-bottom:1px solid rgba(255,255,255,.08)}
+  .ply-tabs .on{color:#fff;font-weight:600;position:relative}
+  .ply-tabs .on::after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:2px;border-radius:2px;background:linear-gradient(90deg,#3b82f6,#7cb2ff)}
+  .ply-list{display:flex;flex-direction:column;gap:7px;padding-top:9px}
+  .ply-item{display:grid;grid-template-columns:58px minmax(0,1fr);gap:9px;align-items:center;padding:6px;border-radius:10px;min-width:0}
+  .ply-item.on{background:rgba(255,255,255,.09);box-shadow:0 0 0 1px rgba(255,255,255,.07) inset}
+  .ply-thumb{position:relative;display:block;width:58px;height:35px;border-radius:6px;overflow:hidden;background:#223 no-repeat center/cover}
+  .ply-thumb.t1{background-image:linear-gradient(135deg,rgba(8,16,32,.05),rgba(8,16,32,.45)),url(assets/player-frame.jpg);background-position:center,22% 30%}
+  .ply-thumb.t2{background-image:linear-gradient(135deg,#0f3350 0%,#2b6f95 48%,#7fc3dd 80%,#d9eff5 100%)}
+  .ply-thumb.t3{background-image:linear-gradient(135deg,#3a2b22 0%,#8a5a3c 48%,#d79a6a 80%,#f1d6b0 100%)}
+  .ply-thumb i{position:absolute;right:3px;bottom:2px;font-style:normal;font-size:8.5px;color:#fff;background:rgba(0,0,0,.62);padding:0 3px;border-radius:3px;line-height:1.5;font-variant-numeric:tabular-nums}
+  .ply-meta{min-width:0;display:block}
+  .ply-meta b{display:block;font-size:11.5px;font-weight:600;color:#f2f6ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ply-meta em{display:flex;align-items:center;font-style:normal;font-size:9.5px;color:rgba(255,255,255,.52);margin-top:2px;white-space:nowrap}
+  .ply-item.on .ply-meta em{color:#8ab8ff}
+  .ply-item.on .ply-meta em::before{content:"";width:3px;height:7px;border-left:1.8px solid #8ab8ff;border-right:1.8px solid #8ab8ff;margin-right:5px;flex:none}
   .float{
     position:absolute;display:inline-flex;align-items:center;gap:8px;
     background:rgba(255,255,255,.95);border:1px solid #e3ebf9;border-radius:12px;
@@ -408,6 +427,19 @@
     .ply-opt{display:none}
     .ply-q{font-size:9.5px}
     .ply-q em{font-size:7.5px}
+    .ply-side{padding:8px 7px 7px;border-radius:11px}
+    .ply-side-h{padding-bottom:7px}
+    .ply-side-h b{font-size:10.5px;white-space:nowrap}
+    .ply-side-ic{gap:5px}
+    .ply-side-ic svg{width:9px;height:9px}
+    .ply-side-ic svg:nth-child(n+3){display:none}
+    .ply-tabs{gap:10px;font-size:9.5px;padding-bottom:6px}
+    .ply-tabs .on::after{bottom:-7px}
+    .ply-item{grid-template-columns:34px minmax(0,1fr);gap:6px;padding:4px}
+    .ply-thumb{width:34px;height:22px}
+    .ply-thumb i{font-size:7px}
+    .ply-meta b{font-size:9.5px}
+    .ply-meta em{font-size:8px}
     .float{display:none}
   }
 </style>
@@ -493,7 +525,32 @@
                   </div>
                 </div>
               </div>
-              <aside class="ply-side"></aside>
+              <aside class="ply-side">
+                <div class="ply-side-h">
+                  <b>播放列表</b>
+                  <span class="ply-side-ic">
+                    <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M7 4v16M7 4l10 4M7 12l10 4M7 20l10 4" transform="translate(0 -1)"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>
+                  </span>
+                </div>
+                <div class="ply-tabs"><span class="on">此电脑</span><span>我的播单</span></div>
+                <div class="ply-list">
+                  <div class="ply-item on">
+                    <span class="ply-thumb t1"><i>2:26:42</i></span>
+                    <span class="ply-meta"><b>云岭晨光-12.mp4</b><em>正在播放</em></span>
+                  </div>
+                  <div class="ply-item">
+                    <span class="ply-thumb t2"><i>2:03:46</i></span>
+                    <span class="ply-meta"><b>云岭晨光-13.mp4</b><em>已播放 59%</em></span>
+                  </div>
+                  <div class="ply-item">
+                    <span class="ply-thumb t3"><i>35:13</i></span>
+                    <span class="ply-meta"><b>云岭晨光-14.mp4</b><em>已播放 6%</em></span>
+                  </div>
+                </div>
+              </aside>
             </div>
           </div>
           <div class="float float-1"><span class="fi"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7"/></svg></span>五站一链解析<b style="color:var(--brand);margin-left:2px">· 免安装</b></div>
