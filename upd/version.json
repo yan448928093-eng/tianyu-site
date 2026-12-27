@@ -1,10 +1,10 @@
 {
-  "ver": "1.1.23",
-  "note": "1.1.23：点「✉ 反馈」先弹出反馈框——自动截的画面能预览，你写一句哪里不对（可不写），点发送才发出去",
+  "ver": "1.1.24",
+  "note": "1.1.24：标题栏反馈分成「建议 / BUG / 卡顿」三个入口，点开先弹反馈框（自动截图可预览、可写一句问题、类型可改），点发送才发出去",
   "url": "https://github.com/yan448928093-eng/tianyu-site/releases/download/v1.1.16/tianyu.exe",
-  "sha256": "0a3bc65fa0516d95b49c446d2089b62eea47d4b6d151f68616a9dd7b43dbe0d1",
-  "size": 53426193,
+  "sha256": "0ac6e2798303951bb51e091b5300941f2233340f65eae3bcf3bd0151a2918b2a",
+  "size": 53427000,
   "app_url": "app.bin",
-  "app_sha256": "3086dcb69f504f80c14b81f60f2552ce8f264a1525fc99be441c63b22f99bbdc",
-  "app_size": 484676
+  "app_sha256": "4a10a34202d3a1a8e4f04572c7c7d40db82c806e0b31d0c674124118d56d50e0",
+  "app_size": 487594
 }
