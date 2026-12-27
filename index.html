@@ -170,39 +170,57 @@
   .mock-input i{font-style:normal;font-size:11.5px;font-weight:600;color:#fff;border-radius:9px;
     padding:7px 15px;background:linear-gradient(135deg,#2f6dff,#7c5cff);
     box-shadow:0 8px 16px -9px rgba(47,109,255,.95)}
-  .mock-main{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 76px;gap:9px;padding:0 12px 12px}
-  .mock-player{
-    position:relative;aspect-ratio:16/9.2;border-radius:14px;overflow:hidden;
+  .mock-main{position:relative;display:grid;grid-template-columns:minmax(0,1fr) clamp(204px,30%,264px);gap:12px;padding:0 14px 14px}
+  /* 播放页：视频区 */
+  .ply-stage{
+    position:relative;aspect-ratio:16/9.3;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;
     box-shadow:0 18px 34px -20px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.07) inset;
     background:
-      linear-gradient(180deg,rgba(6,14,28,.22) 0%,rgba(6,14,28,.06) 34%,rgba(6,14,28,.74) 100%),
-      url(assets/hero-frame.jpg) center/cover no-repeat,
+      linear-gradient(180deg,rgba(4,10,22,.6) 0%,rgba(4,10,22,.06) 24%,rgba(4,10,22,.10) 54%,rgba(4,10,22,.88) 100%),
+      url(assets/hero-frame.jpg) center 42%/cover no-repeat,
       linear-gradient(150deg,#0d1a33 0%,#1a2f55 52%,#101f3a 100%);
+    color:#fff;font-size:11px;line-height:1.3;user-select:none;min-width:0;
   }
-  .mp-badge{position:absolute;left:12px;top:12px;display:inline-flex;align-items:center;gap:6px;
-    font-size:10.5px;font-weight:600;color:#fff;padding:4px 9px;border-radius:999px;
-    background:rgba(6,14,28,.5);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(6px)}
-  .mp-badge i{width:6px;height:6px;border-radius:50%;background:#ff5a52;box-shadow:0 0 7px rgba(255,90,82,.9);animation:mpBlink 1.6s ease-in-out infinite}
-  @keyframes mpBlink{0%,100%{opacity:1}50%{opacity:.32}}
-  .mp-q{position:absolute;right:12px;top:12px;font-size:9.5px;font-weight:700;color:#fff;letter-spacing:.04em;
-    padding:4px 8px;border-radius:6px;background:rgba(6,14,28,.48);border:1px solid rgba(255,255,255,.15);backdrop-filter:blur(6px)}
-  .mp-name{position:absolute;left:14px;bottom:42px;font-size:12px;font-weight:600;color:#fff;
-    text-shadow:0 2px 10px rgba(0,0,0,.7)}
-  .mp-ctl{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:9px;
-    padding:24px 13px 10px;background:linear-gradient(0deg,rgba(4,10,22,.9),rgba(4,10,22,0))}
-  .mp-btn{display:grid;place-items:center;width:21px;height:21px;flex:none;border-radius:6px;background:rgba(255,255,255,.13)}
-  .mp-btn svg{width:11px;height:11px;fill:#fff;stroke:none}
-  .mp-time{font-size:10px;color:rgba(255,255,255,.9);font-variant-numeric:tabular-nums;flex:none}
-  .mp-bar{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.24);position:relative}
-  .mp-bar i{position:absolute;left:0;top:0;bottom:0;width:31%;border-radius:3px;background:linear-gradient(90deg,#7fb2ff,#fff)}
-  .mp-bar i::after{content:"";position:absolute;right:0;top:-2px;width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 8px rgba(255,255,255,.85)}
-  .mock-side{display:flex;flex-direction:column;gap:7px;padding:10px 9px;border-radius:14px;
+  .ply-top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 13px 0}
+  .ply-file{font-size:12px;font-weight:600;letter-spacing:.01em;text-shadow:0 1px 4px rgba(0,0,0,.8);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .ply-wins{display:flex;align-items:center;gap:11px;color:rgba(255,255,255,.92);flex:none}
+  .ply-wins svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 2px rgba(0,0,0,.65))}
+  .ply-ctrl{position:relative;z-index:2;padding:0 14px 11px}
+  .ply-times{display:flex;justify-content:space-between;font-size:11px;color:rgba(255,255,255,.9);margin-bottom:5px;font-variant-numeric:tabular-nums;text-shadow:0 1px 3px rgba(0,0,0,.65)}
+  .ply-bar{position:relative;height:3px;border-radius:3px;background:rgba(255,255,255,.26);margin-bottom:12px}
+  .ply-bar i{position:absolute;left:0;top:0;bottom:0;width:29%;border-radius:3px;background:linear-gradient(90deg,#3f8cff,#cfe6ff)}
+  .ply-bar b{position:absolute;left:29%;top:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(63,140,255,.32),0 0 10px rgba(255,255,255,.75)}
+  .ply-btns{display:flex;align-items:center;gap:10px;color:rgba(255,255,255,.94)}
+  .ply-ico{display:grid;place-items:center;width:14px;height:14px;flex:none}
+  .ply-ico svg{width:14px;height:14px;fill:currentColor}
+  .ply-ico.st svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .ply-sp{flex:1}
+  .ply-txt{font-size:11px;white-space:nowrap;text-shadow:0 1px 3px rgba(0,0,0,.7)}
+  .ply-q{display:inline-flex;flex-direction:column;align-items:center;line-height:1.15;font-weight:600;font-size:11px;text-shadow:0 1px 3px rgba(0,0,0,.7);white-space:nowrap}
+  .ply-q em{font-style:normal;font-weight:400;font-size:8.5px;color:rgba(255,255,255,.68);letter-spacing:0}
+  /* 播放页：播放列表侧栏 */
+  .ply-side{display:flex;flex-direction:column;min-width:0;padding:11px 10px 10px;border-radius:14px;
     background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07)}
-  .mock-side b{font-size:10.5px;color:rgba(255,255,255,.5);font-weight:500;letter-spacing:.05em;margin-bottom:2px}
-  .ep{height:21px;border-radius:7px;display:grid;place-items:center;font-size:9.5px;
-    color:rgba(255,255,255,.5);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.06)}
-  .ep.on{color:#fff;font-weight:700;background:linear-gradient(135deg,#2f6dff,#7c5cff);
-    border-color:transparent;box-shadow:0 8px 16px -10px rgba(47,109,255,.95)}
+  .ply-side-h{display:flex;align-items:center;justify-content:space-between;padding:0 2px 9px}
+  .ply-side-h b{font-size:12.5px;font-weight:650;color:#fff;letter-spacing:.01em}
+  .ply-side-ic{display:flex;gap:8px;color:rgba(255,255,255,.6);flex:none}
+  .ply-side-ic svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .ply-tabs{display:flex;gap:18px;font-size:11px;color:rgba(255,255,255,.5);padding:0 2px 8px;border-bottom:1px solid rgba(255,255,255,.08)}
+  .ply-tabs .on{color:#fff;font-weight:600;position:relative}
+  .ply-tabs .on::after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:2px;border-radius:2px;background:linear-gradient(90deg,#3b82f6,#7cb2ff)}
+  .ply-list{display:flex;flex-direction:column;gap:7px;padding-top:9px}
+  .ply-item{display:grid;grid-template-columns:58px minmax(0,1fr);gap:9px;align-items:center;padding:6px;border-radius:10px;min-width:0}
+  .ply-item.on{background:rgba(255,255,255,.09);box-shadow:0 0 0 1px rgba(255,255,255,.07) inset}
+  .ply-thumb{position:relative;display:block;width:58px;height:35px;border-radius:6px;overflow:hidden;background:#223 no-repeat center/cover}
+  .ply-thumb.t1{background-image:linear-gradient(135deg,rgba(8,16,32,.05),rgba(8,16,32,.45)),url(assets/hero-frame.jpg);background-position:center,30% 46%}
+  .ply-thumb.t2{background-image:linear-gradient(135deg,#0f3350 0%,#2b6f95 48%,#7fc3dd 80%,#d9eff5 100%)}
+  .ply-thumb.t3{background-image:linear-gradient(135deg,#3a2b22 0%,#8a5a3c 48%,#d79a6a 80%,#f1d6b0 100%)}
+  .ply-thumb i{position:absolute;right:3px;bottom:2px;font-style:normal;font-size:8.5px;color:#fff;background:rgba(0,0,0,.62);padding:0 3px;border-radius:3px;line-height:1.5;font-variant-numeric:tabular-nums}
+  .ply-meta{min-width:0;display:block}
+  .ply-meta b{display:block;font-size:11.5px;font-weight:600;color:#f2f6ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ply-meta em{display:flex;align-items:center;font-style:normal;font-size:9.5px;color:rgba(255,255,255,.52);margin-top:2px;white-space:nowrap}
+  .ply-item.on .ply-meta em{color:#8ab8ff}
+  .ply-item.on .ply-meta em::before{content:"";width:3px;height:7px;border-left:1.8px solid #8ab8ff;border-right:1.8px solid #8ab8ff;margin-right:5px;flex:none}
   .float{
     position:absolute;display:inline-flex;align-items:center;gap:8px;
     background:rgba(255,255,255,.95);border:1px solid #e3ebf9;border-radius:12px;
@@ -395,7 +413,33 @@
     .panel,.spec{padding:20px}
     .btn{width:100%}
     .nav-cta{width:auto}
-    .mock-main{grid-template-columns:minmax(0,1fr) 66px;gap:8px}
+    .mock-main{grid-template-columns:minmax(0,1fr) clamp(112px,32%,140px);gap:8px;padding:0 10px 10px}
+    .ply-stage{border-radius:11px}
+    .ply-top{padding:8px 9px 0}
+    .ply-w1,.ply-w2,.ply-w3{display:none}
+    .ply-wins{gap:8px}
+    .ply-wins svg{width:11px;height:11px}
+    .ply-file{font-size:10px}
+    .ply-ctrl{padding:0 9px 8px}
+    .ply-times{font-size:9.5px}
+    .ply-btns{gap:6px}
+    .ply-ico,.ply-ico svg{width:12px;height:12px}
+    .ply-opt{display:none}
+    .ply-q{font-size:9.5px}
+    .ply-q em{font-size:7.5px}
+    .ply-side{padding:8px 7px 7px;border-radius:11px}
+    .ply-side-h{padding-bottom:7px}
+    .ply-side-h b{font-size:10.5px;white-space:nowrap}
+    .ply-side-ic{gap:5px}
+    .ply-side-ic svg{width:9px;height:9px}
+    .ply-side-ic svg:nth-child(n+3){display:none}
+    .ply-tabs{gap:10px;font-size:9.5px;padding-bottom:6px}
+    .ply-tabs .on::after{bottom:-7px}
+    .ply-item{grid-template-columns:34px minmax(0,1fr);gap:6px;padding:4px}
+    .ply-thumb{width:34px;height:22px}
+    .ply-thumb i{font-size:7px}
+    .ply-meta b{font-size:9.5px}
+    .ply-meta em{font-size:8px}
     .float{display:none}
   }
 </style>
@@ -452,27 +496,61 @@
             </div>
             <div class="mock-input"><span>粘贴视频链接，回车即解析…</span><i>解析</i></div>
             <div class="mock-main">
-              <div class="mock-player">
-                <span class="mp-badge"><i></i>播放中 · 第 12 集</span>
-                <span class="mp-q">1080P</span>
-                <span class="mp-name">云岭晨光 · 第 12 集</span>
-                <div class="mp-ctl">
-                  <span class="mp-btn"><svg viewBox="0 0 24 24"><rect x="7" y="5" width="3.6" height="14" rx="1.2"/><rect x="13.4" y="5" width="3.6" height="14" rx="1.2"/></svg></span>
-                  <span class="mp-time">13:42 / 45:20</span>
-                  <span class="mp-bar"><i></i></span>
-                  <span class="mp-btn"><svg viewBox="0 0 24 24"><path d="M4 9h3.5L12 5v14L7.5 15H4z"/><path d="M15.5 8.6a4.6 4.6 0 0 1 0 6.8" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg></span>
-                  <span class="mp-btn"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/></svg></span>
+              <div class="ply-stage">
+                <div class="ply-top">
+                  <span class="ply-file">云岭晨光-12.mp4</span>
+                  <span class="ply-wins">
+                    <svg class="ply-w1" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg>
+                    <svg class="ply-w2" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+                    <svg class="ply-w3" viewBox="0 0 24 24"><path d="M12 22a2 2 0 0 0 2-2H10a2 2 0 0 0 2 2z"/><path d="M18 16v-5a6 6 0 0 0-12 0v5l-2 2h16z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg>
+                    <svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="1.5"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+                  </span>
+                </div>
+                <div class="ply-ctrl">
+                  <div class="ply-times"><span>00:42:22</span><span>02:26:42</span></div>
+                  <div class="ply-bar"><i></i><b></b></div>
+                  <div class="ply-btns">
+                    <span class="ply-ico"><svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></span>
+                    <span class="ply-ico"><svg viewBox="0 0 24 24"><path d="M5 5v14l9-7z"/><rect x="16" y="5" width="3" height="14" rx="1"/></svg></span>
+                    <span class="ply-sp"></span>
+                    <span class="ply-txt ply-opt">字幕</span>
+                    <span class="ply-txt ply-opt">倍速</span>
+                    <span class="ply-q">超清<em>标准音效</em></span>
+                    <span class="ply-ico st"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg></span>
+                    <span class="ply-ico st"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V10a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span>
+                    <span class="ply-ico st"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></span>
+                    <span class="ply-ico st"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></span>
+                  </div>
                 </div>
               </div>
-              <div class="mock-side">
-                <b>选集</b>
-                <span class="ep on">12</span>
-                <span class="ep">13</span>
-                <span class="ep">14</span>
-                <span class="ep">15</span>
-                <span class="ep">16</span>
-                <span class="ep">17</span>
-              </div>
+              <aside class="ply-side">
+                <div class="ply-side-h">
+                  <b>播放列表</b>
+                  <span class="ply-side-ic">
+                    <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M7 4v16M7 4l10 4M7 12l10 4M7 20l10 4" transform="translate(0 -1)"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>
+                  </span>
+                </div>
+                <div class="ply-tabs"><span class="on">此电脑</span><span>我的播单</span></div>
+                <div class="ply-list">
+                  <div class="ply-item on">
+                    <span class="ply-thumb t1"><i>2:26:42</i></span>
+                    <span class="ply-meta"><b>云岭晨光-12.mp4</b><em>正在播放</em></span>
+                  </div>
+                  <div class="ply-item">
+                    <span class="ply-thumb t2"><i>2:03:46</i></span>
+                    <span class="ply-meta"><b>云岭晨光-13.mp4</b><em>已播放 59%</em></span>
+                  </div>
+                  <div class="ply-item">
+                    <span class="ply-thumb t3"><i>35:13</i></span>
+                    <span class="ply-meta"><b>云岭晨光-14.mp4</b><em>已播放 6%</em></span>
+                  </div>
+                </div>
+              </aside>
             </div>
           </div>
           <div class="float float-1"><span class="fi"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7"/></svg></span>五站一链解析<b style="color:var(--brand);margin-left:2px">· 免安装</b></div>
