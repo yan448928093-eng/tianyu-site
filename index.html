@@ -25,7 +25,7 @@
     --bg:#f6f8fd;
     --card:#ffffff;
     --radius:18px;
-    --max:1260px;
+    --max:1400px;
     --mono:ui-monospace,SFMono-Regular,"SF Mono",Consolas,"Liberation Mono",Menlo,monospace;
     --shadow-1:0 2px 8px rgba(15,30,70,.05);
     --shadow-2:0 18px 40px -28px rgba(11,25,60,.55);
@@ -108,7 +108,7 @@
     -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.65),transparent 62%);
     mask-image:linear-gradient(180deg,rgba(0,0,0,.65),transparent 62%);
   }
-  .hero-grid{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:44px;align-items:center}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);gap:48px;align-items:center}
   .badge{
     display:inline-flex;align-items:center;gap:9px;height:31px;padding:0 14px 0 11px;
     border-radius:999px;background:rgba(255,255,255,.9);border:1px solid #e2eaf8;
@@ -116,7 +116,7 @@
     margin-bottom:18px;backdrop-filter:blur(6px);
   }
   .dot{width:6px;height:6px;border-radius:50%;background:#16a34a;box-shadow:0 0 0 3px rgba(22,163,74,.16);flex:none}
-  h1{margin:0 0 16px;font-size:clamp(33px,4.05vw,49px);line-height:1.14;letter-spacing:-1.6px;font-weight:750}
+  h1{margin:0 0 16px;font-size:clamp(34px,4vw,52px);line-height:1.14;letter-spacing:-1.6px;font-weight:750}
   h1 em{
     font-style:normal;
     background:linear-gradient(96deg,#1f5eff 4%,#4b86ff 42%,#7c5cff 82%);
@@ -144,70 +144,65 @@
     filter:blur(14px);
   }
   .mock{
-    position:relative;background:#fff;border:1px solid #dbe5f7;border-radius:20px;overflow:hidden;
-    box-shadow:var(--shadow-3),0 0 0 1px rgba(255,255,255,.7) inset;
+    position:relative;border-radius:24px;overflow:hidden;
+    background:linear-gradient(168deg,#0d1830 0%,#132444 46%,#0a1424 100%);
+    border:1px solid rgba(255,255,255,.09);
+    box-shadow:0 52px 92px -56px rgba(8,20,45,.9),0 1px 0 rgba(255,255,255,.14) inset;
   }
-  .mock::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,#1f5eff,#7c5cff,#06b6d4)}
-  .mock-bar{display:flex;align-items:center;gap:9px;height:44px;padding:0 15px;border-bottom:1px solid #edf1f8;background:#fcfdff}
-  .mock-dots{display:flex;gap:5px}
-  .mock-dots i{width:8px;height:8px;border-radius:50%;display:block}
-  .mock-dots i:nth-child(1){background:#ff6d64}
-  .mock-dots i:nth-child(2){background:#ffc14d}
-  .mock-dots i:nth-child(3){background:#4ad07a}
-  .mock-title{font-size:12.5px;font-weight:600;color:var(--ink-2);margin-left:4px}
-  .mock-ver{font-size:11px;font-weight:600;color:#fff;padding:2px 8px;border-radius:999px;background:linear-gradient(135deg,#1f5eff,#7c5cff);letter-spacing:.02em}
-  .mock-upd{margin-left:auto;font-size:11px;color:var(--ink-3);border:1px solid #e3eaf6;border-radius:7px;padding:3px 9px;background:#fff}
-  .mock-body{background:#0b1426}
-  .mock-input{display:flex;align-items:center;gap:10px;padding:12px 15px;background:#0a1220;border-bottom:1px solid rgba(255,255,255,.06)}
-  .mock-input span{
-    flex:1;height:31px;display:flex;align-items:center;padding:0 12px;border-radius:9px;
-    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);font-size:11.5px;color:rgba(255,255,255,.44);
-  }
-  .mock-input i{font-style:normal;font-size:11.5px;font-weight:600;color:#fff;background:linear-gradient(135deg,#2f6dff,#7c5cff);border-radius:9px;padding:7px 14px;box-shadow:0 8px 16px -8px rgba(47,109,255,.9)}
-  .mock-main{display:grid;grid-template-columns:minmax(0,1fr) 100px}
+  .mock::before{content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(80% 60% at 12% 0%,rgba(59,130,246,.20),transparent 62%),
+               radial-gradient(60% 50% at 100% 100%,rgba(124,92,255,.16),transparent 66%)}
+  .mock::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;
+    background:linear-gradient(90deg,#7c5cff,#1f5eff 40%,#06b6d4)}
+  .mock-top{position:relative;display:flex;align-items:center;justify-content:space-between;
+    gap:12px;padding:13px 16px 9px}
+  .mock-app{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:650;color:#e8f0ff;letter-spacing:.01em}
+  .mock-logo{width:20px;height:20px;border-radius:7px;display:grid;place-items:center;flex:none;
+    background:linear-gradient(135deg,#2f6dff,#7c5cff);box-shadow:0 8px 16px -8px rgba(47,109,255,.95)}
+  .mock-logo svg{width:10px;height:10px;fill:#fff}
+  .mock-ver{font-size:9.5px;font-weight:700;color:#dbe7ff;padding:2px 7px;border-radius:999px;
+    background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.14);letter-spacing:.02em}
+  .mock-upd{font-size:10.5px;color:rgba(255,255,255,.62);padding:4px 10px;border-radius:8px;
+    background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.11)}
+  .mock-input{position:relative;display:flex;align-items:center;gap:8px;margin:0 14px 12px;padding:4px;
+    border-radius:12px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08)}
+  .mock-input span{flex:1;padding-left:11px;font-size:11.5px;color:rgba(255,255,255,.40)}
+  .mock-input i{font-style:normal;font-size:11.5px;font-weight:600;color:#fff;border-radius:9px;
+    padding:7px 15px;background:linear-gradient(135deg,#2f6dff,#7c5cff);
+    box-shadow:0 8px 16px -9px rgba(47,109,255,.95)}
+  .mock-main{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:10px;padding:0 14px 14px}
   .mock-player{
-    position:relative;aspect-ratio:16/9.4;display:block;overflow:hidden;
+    position:relative;aspect-ratio:16/9.2;border-radius:14px;overflow:hidden;
+    box-shadow:0 18px 34px -20px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.07) inset;
     background:
-      linear-gradient(180deg,rgba(6,14,28,.26) 0%,rgba(6,14,28,.10) 34%,rgba(6,14,28,.72) 100%),
+      linear-gradient(180deg,rgba(6,14,28,.22) 0%,rgba(6,14,28,.06) 34%,rgba(6,14,28,.74) 100%),
       url(assets/hero-frame.jpg) center/cover no-repeat,
       linear-gradient(150deg,#0d1a33 0%,#1a2f55 52%,#101f3a 100%);
   }
-  .mp-badge{position:absolute;left:13px;top:13px;display:inline-flex;align-items:center;gap:6px;
+  .mp-badge{position:absolute;left:12px;top:12px;display:inline-flex;align-items:center;gap:6px;
     font-size:10.5px;font-weight:600;color:#fff;padding:4px 9px;border-radius:999px;
-    background:rgba(6,14,28,.52);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(6px)}
+    background:rgba(6,14,28,.5);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(6px)}
   .mp-badge i{width:6px;height:6px;border-radius:50%;background:#ff5a52;box-shadow:0 0 7px rgba(255,90,82,.9);animation:mpBlink 1.6s ease-in-out infinite}
-  @keyframes mpBlink{0%,100%{opacity:1}50%{opacity:.35}}
-  .mp-q{position:absolute;right:13px;top:13px;font-size:10px;font-weight:600;color:#fff;letter-spacing:.04em;
-    padding:4px 8px;border-radius:6px;background:rgba(6,14,28,.5);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(6px)}
-  .mp-name{position:absolute;left:15px;bottom:44px;font-size:12px;font-weight:600;color:#fff;
-    text-shadow:0 2px 10px rgba(0,0,0,.65);letter-spacing:.01em}
-  .mp-ctl{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;
-    padding:26px 14px 11px;background:linear-gradient(0deg,rgba(4,10,22,.88),rgba(4,10,22,0))}
-  .mp-btn{display:grid;place-items:center;width:22px;height:22px;flex:none;border-radius:6px;background:rgba(255,255,255,.12)}
-  .mp-btn svg{width:12px;height:12px;fill:#fff;stroke:none}
-  .mp-time{font-size:10.5px;color:rgba(255,255,255,.9);font-variant-numeric:tabular-nums;flex:none}
-  .mp-bar{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.24);position:relative;overflow:hidden}
+  @keyframes mpBlink{0%,100%{opacity:1}50%{opacity:.32}}
+  .mp-q{position:absolute;right:12px;top:12px;font-size:9.5px;font-weight:700;color:#fff;letter-spacing:.04em;
+    padding:4px 8px;border-radius:6px;background:rgba(6,14,28,.48);border:1px solid rgba(255,255,255,.15);backdrop-filter:blur(6px)}
+  .mp-name{position:absolute;left:14px;bottom:42px;font-size:12px;font-weight:600;color:#fff;
+    text-shadow:0 2px 10px rgba(0,0,0,.7)}
+  .mp-ctl{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:9px;
+    padding:24px 13px 10px;background:linear-gradient(0deg,rgba(4,10,22,.9),rgba(4,10,22,0))}
+  .mp-btn{display:grid;place-items:center;width:21px;height:21px;flex:none;border-radius:6px;background:rgba(255,255,255,.13)}
+  .mp-btn svg{width:11px;height:11px;fill:#fff;stroke:none}
+  .mp-time{font-size:10px;color:rgba(255,255,255,.9);font-variant-numeric:tabular-nums;flex:none}
+  .mp-bar{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.24);position:relative}
   .mp-bar i{position:absolute;left:0;top:0;bottom:0;width:31%;border-radius:3px;background:linear-gradient(90deg,#7fb2ff,#fff)}
-  .mp-bar i::after{content:"";position:absolute;right:0;top:-2px;width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 8px rgba(255,255,255,.8)}
-  .play{
-    width:58px;height:58px;border-radius:50%;display:grid;place-items:center;
-    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.38);
-    box-shadow:0 0 0 10px rgba(255,255,255,.06),0 18px 30px -14px rgba(0,0,0,.6);
-    transition:transform .2s ease;
-  }
-  .mock-player:hover .play{transform:scale(1.06)}
-  .play svg{width:20px;height:20px;fill:#fff;margin-left:3px}
-  .mock-caption{position:absolute;left:15px;bottom:30px;font-size:11.5px;color:rgba(255,255,255,.8);letter-spacing:.01em}
-  .mock-progress{position:absolute;left:15px;right:15px;bottom:15px;height:3px;background:rgba(255,255,255,.18);border-radius:3px}
-  .mock-progress i{display:block;width:38%;height:100%;border-radius:3px;background:linear-gradient(90deg,#7fb2ff,#fff)}
-  .mock-side{background:#0e1a30;border-left:1px solid rgba(255,255,255,.07);padding:13px 11px;display:flex;flex-direction:column;gap:8px}
+  .mp-bar i::after{content:"";position:absolute;right:0;top:-2px;width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 8px rgba(255,255,255,.85)}
+  .mock-side{display:flex;flex-direction:column;gap:7px;padding:10px 9px;border-radius:14px;
+    background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07)}
   .mock-side b{font-size:10.5px;color:rgba(255,255,255,.5);font-weight:500;letter-spacing:.05em;margin-bottom:2px}
-  .ep{height:9px;border-radius:3px;background:rgba(255,255,255,.14)}
-  .ep.on{background:linear-gradient(90deg,#4f8dff,#a98bff)}
-  .ep:nth-child(3){width:82%}
-  .ep:nth-child(4){width:66%}
-  .ep:nth-child(5){width:88%}
-  .ep:nth-child(6){width:74%}
+  .ep{height:21px;border-radius:7px;display:grid;place-items:center;font-size:9.5px;
+    color:rgba(255,255,255,.5);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.06)}
+  .ep.on{color:#fff;font-weight:700;background:linear-gradient(135deg,#2f6dff,#7c5cff);
+    border-color:transparent;box-shadow:0 8px 16px -10px rgba(47,109,255,.95)}
   .float{
     position:absolute;display:inline-flex;align-items:center;gap:8px;
     background:rgba(255,255,255,.95);border:1px solid #e3ebf9;border-radius:12px;
@@ -400,7 +395,7 @@
     .panel,.spec{padding:20px}
     .btn{width:100%}
     .nav-cta{width:auto}
-    .mock-main{grid-template-columns:1fr 76px}
+    .mock-main{grid-template-columns:minmax(0,1fr) 66px;gap:8px}
     .float{display:none}
   }
 </style>
@@ -451,36 +446,32 @@
 
         <div class="mock-wrap">
           <div class="mock" aria-hidden="true">
-            <div class="mock-bar">
-              <span class="mock-dots"><i></i><i></i><i></i></span>
-              <span class="mock-title">天宇视频</span>
-              <span class="mock-ver">v1.1.27</span>
+            <div class="mock-top">
+              <span class="mock-app"><span class="mock-logo"><svg viewBox="0 0 24 24"><path d="M9 6.4v11.2l9.2-5.6z"/></svg></span>天宇视频<span class="mock-ver">v1.1.27</span></span>
               <span class="mock-upd">检查更新</span>
             </div>
-            <div class="mock-body">
-              <div class="mock-input"><span>粘贴视频链接…</span><i>解析</i></div>
-              <div class="mock-main">
-                <div class="mock-player">
-                  <span class="mp-badge"><i></i>播放中 · 第 12 集</span>
-                  <span class="mp-q">1080P</span>
-                  <span class="mp-name">云岭晨光 · 第 12 集</span>
-                  <div class="mp-ctl">
-                    <span class="mp-btn"><svg viewBox="0 0 24 24"><rect x="7" y="5" width="3.6" height="14" rx="1.2"/><rect x="13.4" y="5" width="3.6" height="14" rx="1.2"/></svg></span>
-                    <span class="mp-time">13:42 / 45:20</span>
-                    <span class="mp-bar"><i></i></span>
-                    <span class="mp-btn"><svg viewBox="0 0 24 24"><path d="M4 9h3.5L12 5v14L7.5 15H4z"/><path d="M15.5 8.6a4.6 4.6 0 0 1 0 6.8" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg></span>
-                    <span class="mp-btn"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/></svg></span>
-                  </div>
+            <div class="mock-input"><span>粘贴视频链接，回车即解析…</span><i>解析</i></div>
+            <div class="mock-main">
+              <div class="mock-player">
+                <span class="mp-badge"><i></i>播放中 · 第 12 集</span>
+                <span class="mp-q">1080P</span>
+                <span class="mp-name">云岭晨光 · 第 12 集</span>
+                <div class="mp-ctl">
+                  <span class="mp-btn"><svg viewBox="0 0 24 24"><rect x="7" y="5" width="3.6" height="14" rx="1.2"/><rect x="13.4" y="5" width="3.6" height="14" rx="1.2"/></svg></span>
+                  <span class="mp-time">13:42 / 45:20</span>
+                  <span class="mp-bar"><i></i></span>
+                  <span class="mp-btn"><svg viewBox="0 0 24 24"><path d="M4 9h3.5L12 5v14L7.5 15H4z"/><path d="M15.5 8.6a4.6 4.6 0 0 1 0 6.8" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+                  <span class="mp-btn"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/></svg></span>
                 </div>
-                <div class="mock-side">
-                  <b>选集</b>
-                  <span class="ep on"></span>
-                  <span class="ep"></span>
-                  <span class="ep"></span>
-                  <span class="ep"></span>
-                  <span class="ep"></span>
-                  <span class="ep"></span>
-                </div>
+              </div>
+              <div class="mock-side">
+                <b>选集</b>
+                <span class="ep on">12</span>
+                <span class="ep">13</span>
+                <span class="ep">14</span>
+                <span class="ep">15</span>
+                <span class="ep">16</span>
+                <span class="ep">17</span>
               </div>
             </div>
           </div>
