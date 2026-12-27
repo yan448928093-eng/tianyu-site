@@ -123,6 +123,12 @@
     -webkit-background-clip:text;background-clip:text;color:transparent;
   }
   .lede{margin:0 0 30px;color:var(--ink-2);font-size:16.5px;line-height:1.85;max-width:32em}
+  .lede-list{list-style:none;margin:0 0 28px;padding:0;max-width:33em}
+  .lede-list li{position:relative;padding-left:26px;margin:0 0 12px;color:var(--ink-2);font-size:16.5px;line-height:1.8}
+  .lede-list li:last-child{margin-bottom:0}
+  .lede-list li::before{content:"";position:absolute;left:2px;top:12px;width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,#1f5eff,#7c5cff);box-shadow:0 0 0 4px rgba(31,94,255,.09)}
+  .lede-list b{color:var(--ink);font-weight:700}
+  .lede-list .aside{display:inline-block;color:var(--ink-3);font-size:15.5px}
   .lede b{color:var(--ink);font-weight:600}
   .hero-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
   .hero-note{margin:14px 0 0;font-size:12.5px;color:var(--ink-3)}
@@ -193,7 +199,7 @@
   }
   .float .fi{width:20px;height:20px;border-radius:6px;display:grid;place-items:center;flex:none}
   .float .fi svg{width:12px;height:12px;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
-  .float-1{left:20px;bottom:-22px;--a:#7c5cff}
+  .float-1{left:26px;bottom:-46px;--a:#7c5cff}
   .float .fi{background:color-mix(in srgb,var(--a) 14%,#fff);color:var(--a)}
   .float .fi svg{stroke:var(--a)}
 
@@ -409,11 +415,10 @@
         <div>
           <div class="badge"><span class="dot"></span>当前版本已更新 · 2026-12-27 发布</div>
           <h1>天宇视频<br><em>Windows 桌面播放器</em></h1>
-          <p class="lede">
-            <b>五大平台</b>粘贴链接直接解析播放，带选集管理与播放记忆。<br>
-            <b>磁力播放与自动换种</b><br>
-            输入番号或番名即可搜索磁力资源。
-          </p>
+          <ul class="lede-list">
+            <li><b>五大平台</b>粘贴链接直接解析播放，带选集管理与播放记忆。</li>
+            <li><b>磁力播放与自动换种</b><br><span class="aside">输入番号或番名即可搜索磁力资源。</span></li>
+          </ul>
           <div class="hero-actions">
             <a class="btn btn-primary" href="https://github.com/yan448928093-eng/tianyu-site/releases/latest/download/tianyu.exe">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 12 5 5 5-5"/><path d="M4 21h16"/></svg>
