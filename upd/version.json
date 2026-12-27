@@ -1,10 +1,10 @@
 {
-  "ver": "1.1.18",
-  "note": "1.1.18：爱奇艺选集改成直接读专辑号拉整季，修好只显示 1 集的问题",
+  "ver": "1.1.20",
+  "note": "1.1.20：资源站改成多源择优，按实测速度挑同集最快的片源，修好播几分钟就「重试中」卡停",
   "url": "https://github.com/yan448928093-eng/tianyu-site/releases/download/v1.1.16/tianyu.exe",
-  "sha256": "695ccec733a6f5cfaaaca0ba8ad3716d7759c7524ec9ce82c4a14d87efe345d2",
-  "size": 53412709,
+  "sha256": "52acbdb9de8d6d9c17938bf339ab3246b2d4b7a448224ed0009984250b285c42",
+  "size": 53420071,
   "app_url": "app.bin",
-  "app_sha256": "86bed3a89687017f16751f3a43bbbd836bb94b065a5f1143c9264fc66682b9d0",
-  "app_size": 453346
+  "app_sha256": "2cdcf8584731012d8ac44b6513cee4960007eac30db40a73442ed6f4f8ffd854",
+  "app_size": 468006
 }
