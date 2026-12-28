@@ -1,10 +1,10 @@
 {
-  "ver": "1.1.27",
-  "note": "1.1.27：官网首页版本号、下载包同步到最新；资源站不再拿名字像的短剧顶替正片，采集站超时重试",
-  "url": "https://github.com/yan448928093-eng/tianyu-site/releases/download/v1.1.27/tianyu.exe",
-  "sha256": "b6b7124308a04c648fd0c0fab0b9521ffff762f2b1e5a253bebcded9e897208a",
-  "size": 53428034,
+  "ver": "1.1.29",
+  "note": "1.1.29：定时关机不再弹系统框；芒果/HEVC 流自动转码，修黑屏卡在缓冲100%",
+  "url": "https://github.com/yan448928093-eng/tianyu-site/releases/download/v1.1.29/tianyu.exe",
+  "sha256": "220bdaba60aa78b58459194559644e9fa125c1cc6afa29d56e5328ea730c4f13",
+  "size": 53430208,
   "app_url": "app.bin",
-  "app_sha256": "4abe84ad1df48c327592a60e273eaab9f1d0638487a98f80bb187a9f49e30c05",
-  "app_size": 489388
+  "app_sha256": "05ff9b5cf690145130fe045be4aa4fa79354b8b77d08350298db664848356f12",
+  "app_size": 493710
 }
