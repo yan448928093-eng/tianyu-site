@@ -843,5 +843,23 @@
   </div>
 </footer>
 
-</body>
-</html>
+<script>
+/* 下载点击计数：只累加官网下载按钮的点击数，不收集任何用户信息 */
+(function(){
+  var NS = "tysp-dl";
+  function hit(k){
+    var u = "https://abacus.jasoncameron.dev/hit/" + NS + "/" + k;
+    try{
+      if (window.fetch) { fetch(u, {mode:"no-cors", keepalive:true, cache:"no-store"}).catch(function(){}); return; }
+    }catch(e){}
+    try{ var im = new Image(); im.referrerPolicy = "no-referrer"; im.src = u + "?_=" + (+new Date()); }catch(e){}
+  }
+  document.addEventListener("click", function(e){
+    var a = e.target && e.target.closest ? e.target.closest('a[href*="releases/"]') : null;
+    if(!a) return;
+    var h = a.getAttribute("href") || "";
+    hit(/releases\/download\/v/.test(h) ? "backup" : "main");
+  }, true);
+})();
+</script>
+</body></html>
