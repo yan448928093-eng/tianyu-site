@@ -1,10 +1,10 @@
 {
-  "ver": "1.1.29",
-  "note": "1.1.29：定时关机不再弹系统框；芒果/HEVC 流自动转码，修黑屏卡在缓冲100%",
-  "url": "https://github.com/yan448928093-eng/tianyu-site/releases/download/v1.1.29/tianyu.exe",
-  "sha256": "220bdaba60aa78b58459194559644e9fa125c1cc6afa29d56e5328ea730c4f13",
-  "size": 53430208,
+  "ver": "1.1.31",
+  "note": "反馈改走自建收件箱（保留180天），ntfy 仅兜底",
+  "url": "https://github.com/yan448928093-eng/tianyu-site/releases/download/v1.1.31/tianyu.exe",
+  "sha256": "aeb4098e2514ab22c1c19e48f9d6caa8cb0a05f21012ef6291629610da195ba9",
+  "size": 53432500,
   "app_url": "app.bin",
-  "app_sha256": "05ff9b5cf690145130fe045be4aa4fa79354b8b77d08350298db664848356f12",
-  "app_size": 493710
+  "app_sha256": "442666d2638654ebd8294ea7175afd97e02304ab0743fce57a91752e3c3084c6",
+  "app_size": 499200
 }
